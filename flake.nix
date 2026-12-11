@@ -2,12 +2,11 @@
 
 {
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     helium.url = "github:schembriaiden/helium-browser-nix-flake";
     copilot-cli.url = "github:scarisey/copilot-cli-flake";
-    spotifast.url = "github:crmne/spotifast";
     home-manager = {
-      url = "github:nix-community/home-manager";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     plasma-manager = {
@@ -27,7 +26,6 @@
       copilot-cli,
       home-manager,
       plasma-manager,
-      spotifast,
       ...
     }:
     {
@@ -48,7 +46,6 @@
             };
             environment.systemPackages = [
               copilot-cli.packages.${pkgs.system}.default
-              spotifast.packages.${pkgs.system}.default
             ];
           })
         ];
